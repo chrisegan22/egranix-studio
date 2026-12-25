@@ -1,0 +1,126 @@
+import './App.css'
+
+function App() {
+  return (
+    <div className="site">
+      <header className="site-header">
+        <div className="brand">
+          <span className="brand-name">
+            EGRANI<span className="brand-x">X</span>
+          </span>
+          <span className="brand-subtitle">STUDIO</span>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero-section" id="home">
+          <img
+            src="/egranix-logo.png"
+            alt="Egranix Studio logo"
+            className="hero-logo"
+          />
+
+          <h1>
+            Creating ideas.
+            <br />
+            <span>Building possibilities.</span>
+          </h1>
+
+          <p className="hero-description">
+            Welcome to Egranix Studio, an independent software
+            and game development project founded by Christopher Egan.
+          </p>
+
+          <a className="primary-button" href="#projects">
+            Explore Projects
+          </a>
+        </section>
+
+        <section className="content-section" id="projects">
+          <p className="eyebrow">WHAT WE CREATE</p>
+          <h2>Our Projects</h2>
+
+          <div className="project-grid">
+            <article className="project-card">
+              <span className="project-icon">📚</span>
+              <h3>Egranix Study Companion</h3>
+              <p>
+                A personalised study planning application designed
+                to help students organise homework, prepare for
+                exams and manage their study time.
+              </p>
+              <span className="project-status">In Development</span>
+            </article>
+
+            <article className="project-card">
+              <span className="project-icon">🎮</span>
+              <h3>Game Development</h3>
+              <p>
+                Exploring interactive experiences, creative
+                storytelling and original game concepts.
+              </p>
+              <span className="project-status">Coming Soon</span>
+            </article>
+
+            <article className="project-card">
+              <span className="project-icon">💻</span>
+              <h3>Software Development</h3>
+              <p>
+                Building useful applications and experimenting
+                with new technologies and programming ideas.
+              </p>
+              <span className="project-status">Ongoing</span>
+            </article>
+          </div>
+        </section>
+
+        <section className="content-section about-section" id="about">
+          <p className="eyebrow">THE CREATOR</p>
+          <h2>About Egranix</h2>
+
+          <p>
+            Egranix Studio is a personal development studio
+            created by Christopher Egan.
+          </p>
+
+          <p>
+            It brings together a passion for programming,
+            technology, gaming and creative problem-solving.
+          </p>
+        </section>
+
+        <section className="content-section contact-section" id="contact">
+          <p className="eyebrow">GET IN TOUCH</p>
+          <h2>Let's Connect</h2>
+
+          <p>
+            Follow the development of Egranix Studio and
+            explore upcoming projects.
+          </p>
+
+          <a
+            className="primary-button"
+            href="https://github.com/chrisegan22"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit GitHub
+          </a>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <p>© Egranix Studio. Created by Christopher Egan.</p>
+      </footer>
+    </div>
+  )
+}
+
+export default App
