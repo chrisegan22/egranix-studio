@@ -1,6 +1,23 @@
+import { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
+  const [demoOpen, setDemoOpen] = useState(false)
+  useEffect(() => {
+    function handleBootMessage(event) {
+      if (event.origin !== window.location.origin) return
+
+      if (event.data?.type === 'EGRANIX_BOOT_FINISHED') {
+        setDemoOpen(false)
+      }
+    }
+
+    window.addEventListener('message', handleBootMessage)
+
+    return () => {
+      window.removeEventListener('message', handleBootMessage)
+    }
+  }, [])
   return (
     <div className="site">
       <header className="site-header">
@@ -48,6 +65,30 @@ function App() {
           <h2>Our Projects</h2>
 
           <div className="project-grid">
+            <article className="project-card">
+              <span className="project-icon">⚡</span>
+
+              <h3>Egranix Boot System</h3>
+
+              <p>
+                A cinematic, cyberpunk-inspired Windows 11 startup
+                experience featuring futuristic animations, custom
+                Egranix branding and immersive sound effects.
+              </p>
+
+              <span className="project-status">
+                Released v1.0.1
+              </span>
+
+              <button
+                type="button"
+                className="primary-button"
+                onClick={() => setDemoOpen(true)}
+              >
+                ▶ Launch Demo
+              </button>
+            </article>
+
             <article className="project-card">
               <span className="project-icon">📚</span>
               <h3>Egranix Study Companion</h3>
@@ -119,6 +160,25 @@ function App() {
       <footer className="site-footer">
         <p>© Egranix Studio. Created by Christopher Egan.</p>
       </footer>
+      {demoOpen && (
+        <div className="boot-demo-overlay">
+          <button
+            type="button"
+            className="boot-demo-close"
+            onClick={() => setDemoOpen(false)}
+            aria-label="Close Egranix Boot demo"
+          >
+            ✕ Close Demo
+          </button>
+
+          <iframe
+            src="/boot-demo/index.html"
+            title="Egranix Boot System Demo"
+            className="boot-demo-frame"
+            allow="autoplay"
+          />
+        </div>
+      )}
     </div>
   )
 }

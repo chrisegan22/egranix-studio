@@ -1,0 +1,503 @@
+/* =========================================
+   EGRANIX BOOT SYSTEM V1
+   Acid Burn-inspired retro cyberpunk theme
+========================================= */
+
+:root {
+    --background: #030008;
+    --neon-purple: #a020f0;
+    --neon-cyan: #00f7ff;
+    --neon-red: #ff1744;
+    --text: #e8e8ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: "Courier New", monospace;
+}
+
+/* =========================================
+   MAIN BOOT SCREEN
+========================================= */
+
+#boot-screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background:
+        radial-gradient(circle at center,
+            #17002b 0%,
+            #05000d 55%,
+            #000000 100%);
+    overflow: hidden;
+}
+
+/* =========================================
+   CRT SCANLINES
+========================================= */
+
+.scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+
+    background: repeating-linear-gradient(to bottom,
+            transparent 0px,
+            transparent 2px,
+            rgba(0, 0, 0, 0.35) 3px,
+            rgba(0, 0, 0, 0.35) 4px);
+
+    opacity: 0.5;
+}
+
+/* =========================================
+   TERMINAL STARTUP
+========================================= */
+
+.terminal {
+    position: absolute;
+    inset: 0;
+    padding: 8vh 8vw;
+
+    color: var(--neon-cyan);
+    font-size: clamp(12px, 1.5vw, 18px);
+    line-height: 1.8;
+
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+#boot-messages {
+    white-space: pre-line;
+}
+
+/* =========================================
+   EGRANIX LOGO SCREEN
+========================================= */
+
+.logo-screen {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.8s ease;
+}
+
+.logo-screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.glitch {
+    position: relative;
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+    font-size: clamp(48px, 12vw, 150px);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+
+    color: white;
+
+    text-shadow:
+        3px 0 var(--neon-red),
+        -3px 0 var(--neon-cyan),
+        0 0 25px var(--neon-purple);
+
+    animation: glitchPulse 0.25s infinite alternate;
+}
+
+@keyframes glitchPulse {
+    0% {
+        transform: translateX(-2px);
+        text-shadow:
+            4px 0 var(--neon-red),
+            -4px 0 var(--neon-cyan);
+    }
+
+    100% {
+        transform: translateX(2px);
+        text-shadow:
+            -3px 0 var(--neon-red),
+            3px 0 var(--neon-cyan);
+    }
+}
+
+.subtitle {
+    margin-top: 20px;
+    font-size: clamp(14px, 2vw, 24px);
+    letter-spacing: 0.5em;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 15px var(--neon-cyan);
+}
+
+.system-status {
+    margin-top: 50px;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    color: var(--neon-purple);
+    animation: blink 1s infinite;
+}
+
+/* =========================================
+   FINAL READY SCREEN
+========================================= */
+
+.ready-screen {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.8s ease;
+}
+
+.ready-screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.ready-screen h2 {
+    font-size: clamp(30px, 6vw, 80px);
+    color: white;
+    text-shadow: 0 0 25px var(--neon-purple);
+}
+
+.ready-screen p {
+    font-size: 24px;
+    color: var(--neon-cyan);
+    letter-spacing: 0.3em;
+}
+
+.ready-screen span {
+    margin-top: 30px;
+    font-size: 14px;
+    color: var(--neon-red);
+    animation: blink 1s infinite;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   EGRANIX BOOT SYSTEM V2
+   CYBERPUNK VISUAL UPGRADE
+========================================= */
+
+/* =========================================
+   ANIMATED CYBER GRID
+========================================= */
+
+.cyber-grid {
+    position: absolute;
+    inset: -50%;
+    z-index: 0;
+
+    background-image:
+        linear-gradient(rgba(0, 247, 255, 0.15) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(160, 32, 240, 0.15) 1px,
+            transparent 1px);
+
+    background-size: 80px 80px;
+
+    transform:
+        perspective(600px) rotateX(65deg) translateY(100px);
+
+    animation: gridMove 6s linear infinite;
+
+    opacity: 0.5;
+}
+
+@keyframes gridMove {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 160px;
+    }
+}
+
+/* =========================================
+   GLOWING ENERGY RING
+========================================= */
+
+.energy-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 420px;
+    height: 420px;
+
+    border: 3px solid var(--neon-cyan);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px var(--neon-cyan),
+        inset 0 0 20px var(--neon-purple),
+        0 0 80px rgba(160, 32, 240, 0.5);
+
+    transform: translate(-50%, -50%);
+
+    animation: ringPulse 3s ease-in-out infinite;
+
+    opacity: 0.25;
+}
+
+@keyframes ringPulse {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0.15;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.45;
+    }
+}
+
+/* =========================================
+   EGRANIX LOGO ANIMATION
+========================================= */
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    animation: logoReveal 1.5s ease-out both;
+}
+
+.egranix-logo {
+    width: min(35vw, 260px);
+    height: auto;
+
+    margin-bottom: 25px;
+
+    filter:
+        drop-shadow(0 0 15px var(--neon-purple)) drop-shadow(0 0 30px var(--neon-cyan));
+
+    animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-8deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes logoFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* =========================================
+   SCREEN FLASH EFFECT
+========================================= */
+
+.screen-flash {
+    position: absolute;
+    inset: 0;
+
+    background: white;
+    opacity: 0;
+
+    pointer-events: none;
+    z-index: 20;
+}
+
+.screen-flash.active {
+    animation: screenFlash 0.5s ease-out;
+}
+
+@keyframes screenFlash {
+    0% {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+    .energy-ring {
+        width: 260px;
+        height: 260px;
+    }
+
+    .egranix-logo {
+        width: 180px;
+    }
+
+    .glitch {
+        font-size: 48px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+        letter-spacing: 0.2em;
+    }
+}
+
+/* =========================================
+   EGRANIX V3 - CINEMATIC TRANSITIONS
+========================================= */
+
+/* ENERGY SURGE */
+
+.energy-ring.surge {
+    animation: energySurge 0.8s ease-out forwards;
+}
+
+@keyframes energySurge {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.8);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0;
+    }
+}
+
+/* DIGITAL INTERFERENCE */
+
+#boot-screen.interference {
+    animation: digitalInterference 0.15s steps(2) 4;
+}
+
+@keyframes digitalInterference {
+    0% {
+        filter: hue-rotate(0deg);
+        transform: translateX(0);
+    }
+
+    25% {
+        filter: hue-rotate(90deg);
+        transform: translateX(-8px);
+    }
+
+    50% {
+        filter: hue-rotate(180deg);
+        transform: translateX(8px);
+    }
+
+    75% {
+        filter: hue-rotate(270deg);
+        transform: translateX(-4px);
+    }
+
+    100% {
+        filter: hue-rotate(0deg);
+        transform: translateX(0);
+    }
+}
+
+/* SMOOTHER LOGO TRANSITION */
+
+.logo-screen {
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+/* FINAL SCREEN TRANSITION */
+
+.ready-screen {
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+/* =========================================
+   EGRANIX WEB DEMO - CINEMATIC FADE IN
+========================================= */
+
+body {
+    background: #000;
+    animation: pageFadeIn 1.5s ease-in-out both;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

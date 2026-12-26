@@ -265,3 +265,64 @@ a {
     margin-bottom: 30px;
   }
 }
+
+/* =========================================
+   EGRANIX BOOT SYSTEM - DEMO OVERLAY
+========================================= */
+
+.boot-demo-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 9999;
+  background: #000;
+  animation: demoOverlayFadeIn 0.6s ease-out;
+}
+
+.boot-demo-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #000;
+}
+
+.boot-demo-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 10000;
+
+  padding: 12px 20px;
+
+  background: rgba(10, 10, 25, 0.85);
+  color: #00f7ff;
+
+  border: 1px solid #00f7ff;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.25);
+
+  transition: all 0.2s ease;
+}
+
+.boot-demo-close:hover {
+  background: #00f7ff;
+  color: #030008;
+  box-shadow: 0 0 25px rgba(0, 247, 255, 0.5);
+}
+
+@keyframes demoOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

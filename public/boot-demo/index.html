@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>EGRANIX Boot System</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main id="boot-screen">
+
+    <!-- RETRO VISUAL EFFECTS -->
+    <div class="cyber-grid"></div>
+    <div class="energy-ring"></div>
+    <div class="scanlines"></div>
+    <div class="screen-flash"></div>
+
+    <!-- STAGE 1: TERMINAL STARTUP -->
+    <section class="terminal" id="terminal">
+      <div id="boot-messages"></div>
+    </section>
+
+    <!-- STAGE 2: EGRANIX REVEAL -->
+    <section class="logo-screen" id="logo-screen">
+
+      <div class="logo-container">
+
+        <img
+          src="assets/egranix-logo.png"
+          alt="Egranix Studio Logo"
+          class="egranix-logo"
+        >
+
+        <h1 class="glitch" data-text="EGRANIX">
+          EGRANIX
+        </h1>
+
+        <p class="subtitle">
+          STUDIO SYSTEM
+        </p>
+
+      </div>
+
+      <p class="system-status">
+        SYSTEM INITIALISING...
+      </p>
+
+    </section>
+
+    <!-- STAGE 3: SYSTEM READY -->
+    <section class="ready-screen" id="ready-screen">
+
+      <h2>EGRANIX SYSTEM</h2>
+
+      <p>ACCESS GRANTED</p>
+
+      <span>SYSTEM READY</span>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
