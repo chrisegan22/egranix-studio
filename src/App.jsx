@@ -51,8 +51,10 @@ function App() {
           </h1>
 
           <p className="hero-description">
-            Welcome to Egranix Studio, an independent software
-            and game development project founded by Christopher Egan.
+            Egranix Studio is an independent software and game
+            development project founded by Christopher Egan.
+            We explore creative ideas through practical applications,
+            interactive experiences and experimental technology.
           </p>
 
           <a className="primary-button" href="#projects">
@@ -93,9 +95,10 @@ function App() {
               <span className="project-icon">📚</span>
               <h3>Egranix Study Companion</h3>
               <p>
-                A personalised study planning application designed
-                to help students organise homework, prepare for
-                exams and manage their study time.
+                A study planning application in development, designed
+                to help students organise homework, prepare for exams
+                and build better study routines through a structured
+                approach to learning.
               </p>
               <span className="project-status">In Development</span>
             </article>
@@ -125,15 +128,17 @@ function App() {
         <section className="content-section about-section" id="about">
           <p className="eyebrow">THE CREATOR</p>
           <h2>About Egranix</h2>
-
           <p>
-            Egranix Studio is a personal development studio
-            created by Christopher Egan.
+            Egranix Studio is an independent creative development
+            project founded by Christopher Egan. It brings together
+            interests in software engineering, game development
+            and interactive design.
           </p>
 
           <p>
-            It brings together a passion for programming,
-            technology, gaming and creative problem-solving.
+            The studio focuses on turning ideas into working projects,
+            exploring new technologies and developing practical
+            programming skills through experimentation and creativity.
           </p>
         </section>
 
