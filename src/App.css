@@ -446,3 +446,18 @@ a {
     display: block;
   }
 }
+
+/* =========================================
+   EGRANIX STUDIO - PROJECT PAGE BACKGROUND
+========================================= */
+
+body:has(.project-detail) {
+  background:
+    radial-gradient(circle at 85% 10%,
+      #152a4a 0%,
+      transparent 35%),
+    radial-gradient(circle at 10% 45%,
+      #30101e 0%,
+      transparent 35%),
+    #080c16;
+}
