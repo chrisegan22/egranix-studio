@@ -326,3 +326,123 @@ a {
     opacity: 1;
   }
 }
+
+/* =========================================
+   EGRANIX STUDIO - PROJECT ACTION BUTTONS
+========================================= */
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.project-actions .primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #f52249, #a91142);
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.project-actions .primary-button:hover {
+  transform: translateY(-3px);
+  border-color: #ff405d;
+  box-shadow: 0 10px 30px rgba(255, 48, 79, 0.3);
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .project-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .project-actions .primary-button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   EGRANIX STUDIO - PROJECT DETAIL PAGES
+========================================= */
+
+.project-detail {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 100px 24px;
+  text-align: center;
+}
+
+.project-detail h1 {
+  margin: 20px 0 30px;
+  font-size: clamp(36px, 5vw, 56px);
+}
+
+.project-detail h2 {
+  margin: 55px 0 25px;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.project-detail p {
+  color: #aab6cc;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.project-detail ul {
+  display: inline-block;
+  max-width: 650px;
+  margin: 0 auto 35px;
+  padding-left: 24px;
+  text-align: left;
+}
+
+.project-detail li {
+  margin-bottom: 12px;
+  color: #c5cee0;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.project-detail .project-status {
+  display: table;
+  margin: 20px auto 25px;
+}
+
+.project-detail .primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .project-detail {
+    padding: 70px 20px;
+  }
+
+  .project-detail ul {
+    display: block;
+  }
+}

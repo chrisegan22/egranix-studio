@@ -1,7 +1,20 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router'
 import './App.css'
 
+
 function App() {
+  const location = useLocation()
+
+  useEffect(() => {
+    if (location.hash === '#projects') {
+      document.getElementById('projects')?.scrollIntoView({
+        behavior: 'instant',
+        block: 'start',
+      })
+    }
+  }, [location.hash])
+  
   const [demoOpen, setDemoOpen] = useState(false)
   useEffect(() => {
     function handleBootMessage(event) {
@@ -82,13 +95,22 @@ function App() {
                 Released v1.0.1
               </span>
 
-              <button
-                type="button"
-                className="primary-button"
-                onClick={() => setDemoOpen(true)}
-              >
-                ▶ Launch Demo
-              </button>
+              <div className="project-actions">
+                <button
+                  type="button"
+                  className="primary-button"
+                  onClick={() => setDemoOpen(true)}
+                >
+                  ▶ Launch Demo
+                </button>
+
+                <Link
+                  to="/projects/boot-system"
+                  className="primary-button"
+                >
+                  View Project Details
+                </Link>
+              </div>
             </article>
 
             <article className="project-card">
@@ -101,6 +123,13 @@ function App() {
                 approach to learning.
               </p>
               <span className="project-status">In Development</span>
+
+              <Link
+                to="/projects/study-companion"
+                className="primary-button"
+              >
+                View Project Details
+              </Link>
             </article>
 
             <article className="project-card">

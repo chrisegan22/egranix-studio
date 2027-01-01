@@ -6,7 +6,6 @@
 const terminal = document.getElementById("terminal");
 const bootMessages = document.getElementById("boot-messages");
 const logoScreen = document.getElementById("logo-screen");
-const readyScreen = document.getElementById("ready-screen");
 const bootScreen = document.getElementById("boot-screen");
 const energyRing = document.querySelector(".energy-ring");
 const screenFlash = document.querySelector(".screen-flash");
